@@ -3,8 +3,8 @@
 One Streamlit website combines the group's two interactive guides:
 
 - **Home** — project introduction, interpretation notes, and internal links.
-- **Bird Explorer** — map, filters, linked rankings and charts, details, sound feedback, table, and CSV download.
-- **Mammal Explorer** — filters, linked rankings and charts, park photographs, details, sound feedback, table, and CSV download.
+- **Bird Explorer** — the complete supplied Bird Explorer: geography and park-type filters, state map, linked rankings and charts, place details, the full custom sound panel, accessible alternatives, complete table, and CSV download.
+- **Mammal Explorer** — the complete supplied Mammal Explorer: filters, photo ranking, linked distribution and visitation charts, place details, selection sounds, complete table, and CSV download.
 
 The shared visual design uses the warm paper-and-rust style from the Mammal Explorer.
 
@@ -27,9 +27,10 @@ sharing with a phone or teammate.
 3. Select branch `main` and main file `streamlit_app.py`.
 4. Share the resulting public `https://...streamlit.app` URL.
 
-Keep every file in `data/`. `mammal_photos.json.gz` stores the original 302
-park photographs separately so `mammal_explorer.py` stays small enough to edit
-and upload. The compressed photo file is still below GitHub's per-file limit.
+Keep every file in `data/`. `mammal_photos.json.gz` stores all 302 original
+park photographs separately so the source remains small enough for GitHub.
+`us_states.geojson` supplies the Bird Explorer's clickable state boundaries,
+and `mammal_sound.py` contains its browser sound component.
 
 ## Data
 

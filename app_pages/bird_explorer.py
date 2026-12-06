@@ -11,15 +11,13 @@ import zlib
 import html
 import json
 import math
-import wave
-from io import BytesIO
 from pathlib import Path
 
 import altair as alt
-import numpy as np
 import pandas as pd
 import pydeck as pdk
 import streamlit as st
+from mammal_sound import SOUND_VIEW
 
 
 APP_DIR = Path(__file__).resolve().parents[1]
@@ -2018,34 +2016,6 @@ def emit_selection_sound(kind: str, code: str) -> None:
     st.session_state['birds_sound_event'] = {'serial':serial,'label':label,'value':value,'kind':kind,'code':code}
 
 
-def bird_tone_bytes(count: float) -> bytes:
-    """Create the short selection tone locally without a custom component."""
-    rate = 22050
-    seconds = .25
-    t = np.arange(int(rate * seconds)) / rate
-    envelope = np.minimum(t / .025, 1) * np.exp(-12 * t)
-    frequency = 180 + 7 * max(0, float(count))
-    samples = (np.sin(2 * np.pi * frequency * t) * envelope * 2600).astype("<i2")
-    buffer = BytesIO()
-    with wave.open(buffer, "wb") as output:
-        output.setnchannels(1)
-        output.setsampwidth(2)
-        output.setframerate(rate)
-        output.writeframes(samples.tobytes())
-    return buffer.getvalue()
-
-
-def render_selection_sound() -> None:
-    """Play one tone per genuine state or park selection."""
-    event = st.session_state.get("birds_sound_event") or {}
-    serial = event.get("serial")
-    value = event.get("value")
-    if serial and value is not None and serial != st.session_state.get("birds_sound_played"):
-        st.session_state["birds_sound_played"] = serial
-        with st.container(key="birds_sound_output"):
-            st.audio(bird_tone_bytes(float(value)), format="audio/wav", autoplay=True)
-
-
 def select_state_from_sound_bridge() -> None:
     code = (st.session_state.get('birds_mammal_sound', {}) or {}).get('map_state')
     if code in st.session_state.get('birds_sound_state_counts', {}):
@@ -2467,8 +2437,8 @@ def render_bird_page(data: pd.DataFrame) -> None:
         sound_names = {}
     state_rows = [{'label':f'{sound_names.get(code,code)} ({code})','name':sound_names.get(code,code),'code':code,'kind':'state','value':count} for code,count in sorted(state_counts.items(),key=lambda item:(-item[1],item[0]))]
     rank_rows = [{'label':row.name,'value':int(row.bird_species)} for row in sound_top.itertuples()]
-    render_selection_sound()
-    st.caption('Sound feedback: clicking a state plays its matching place count; selecting a park plays its recorded bird-species count. Hover only shows tooltips. State counts respect type/minimum filters before geographic selection; cross-state places count in each state.')
+    SOUND_VIEW(data={'states':state_rows,'ranking':rank_rows,'event':st.session_state.get('birds_sound_event')},key='birds_mammal_sound',on_map_state_change=select_state_from_sound_bridge)
+    st.caption('Mammal Explorer sound mode: clicking a state plays its matching place count; selecting a park plays its recorded bird-species count. Hover only shows tooltips. State counts respect type/minimum filters before geographic selection; cross-state places count in each state.')
 
     names = filtered.set_index('park_code')['name'].to_dict()
     options = [ALL_PARKS] + sorted(names, key=lambda code: (names[code], code))
@@ -2605,7 +2575,7 @@ def render_bird_page(data: pd.DataFrame) -> None:
 
 def main() -> None:
     if not DATA_PATH.exists():
-        st.error("The shared data/parks.csv file is missing. Add it to the project and rerun.")
+        st.error("Place parks.csv in the same folder as this app, then rerun.")
         st.stop()
     try:
         data = load_data(str(DATA_PATH), DATA_PATH.stat().st_mtime_ns)
