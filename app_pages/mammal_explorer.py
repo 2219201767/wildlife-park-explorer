@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from mammal_page import render_mammal_page
+from mammal_original_component import render_mammal_explorer
 
 
-render_mammal_page(data_dir=Path(__file__).resolve().parents[1] / "data")
+render_mammal_explorer(data_dir=Path(__file__).resolve().parents[1] / "data")
