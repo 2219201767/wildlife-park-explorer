@@ -1,0 +1,39 @@
+# Wildlife Park Explorer
+
+One Streamlit website combines the group's two interactive guides:
+
+- **Home** — project introduction, interpretation notes, and internal links.
+- **Bird Explorer** — map, filters, linked rankings and charts, details, sound feedback, table, and CSV download.
+- **Mammal Explorer** — filters, linked rankings and charts, park photographs, details, sound feedback, table, and CSV download.
+
+The shared visual design uses the warm paper-and-rust style from the Mammal Explorer.
+
+## Run locally
+
+```bash
+cd "/Users/wendyzheng/Documents/New project 4/wildlife_park_explorer"
+python3 -m pip install -r requirements.txt
+python3 -m streamlit run streamlit_app.py
+```
+
+The local address is normally `http://localhost:8501`. That address works only
+on the computer running Streamlit; use the deployed `streamlit.app` URL when
+sharing with a phone or teammate.
+
+## Deploy on Streamlit Community Cloud
+
+1. Upload this entire folder to the `wildlife-park-explorer` GitHub repository.
+2. Create or reboot the Community Cloud app.
+3. Select branch `main` and main file `streamlit_app.py`.
+4. Share the resulting public `https://...streamlit.app` URL.
+
+Keep every file in `data/`. `mammal_photos.json.gz` stores the original 302
+park photographs separately so `mammal_explorer.py` stays small enough to edit
+and upload. The compressed photo file is still below GitHub's per-file limit.
+
+## Data
+
+The project uses the public [Park Atlas dataset](https://github.com/kirkwood-justin/park-atlas-data),
+including `parks.csv` and `wildlife_checklist_counts.csv`. Park Atlas releases
+its compilation under CC0 1.0. Checklist counts are not live sightings and do
+not guarantee that a visitor will observe every listed species.

@@ -1,0 +1,20 @@
+[theme]
+base = "light"
+primaryColor = "#98502C"
+backgroundColor = "#FAF9F6"
+secondaryBackgroundColor = "#EEEAE3"
+textColor = "#20221F"
+linkColor = "#5A593F"
+borderColor = "#C9C5BB"
+font = "Arial"
+headingFont = "Georgia"
+baseRadius = "none"
+buttonRadius = "none"
+showWidgetBorder = true
+chartCategoricalColors = ["#98502C", "#5A6C5D", "#C28D5A", "#6E7C84", "#B6AA8E", "#4F665F"]
+
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false
